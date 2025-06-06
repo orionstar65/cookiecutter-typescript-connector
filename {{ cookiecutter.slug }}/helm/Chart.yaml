@@ -1,0 +1,15 @@
+apiVersion: "v2"
+type: "application"
+name: "{{ cookiecutter.slug }}"
+version: 0.0.0
+description: "{{ cookiecutter.description }}"
+home: "https://bitbucket.org/pryoninc/{{ cookiecutter.slug }}#readme"
+
+maintainers:
+  - name: "{{ cookiecutter.author }}"
+    email: "{{ cookiecutter.email }}"
+
+dependencies:
+  - name: "pryon-microservice"
+    repository: "oci://us-docker.pkg.dev/operations-214718/pryon-helm-charts"
+    version: 0.0.20

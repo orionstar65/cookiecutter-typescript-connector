@@ -1,0 +1,29 @@
+/**
+ * @file client.ts
+ * @description
+ *
+ *   Every Connector wraps a client library of some kind with authentication
+ *   provided by the Access Service (soon to be replaced with the Connector
+ *   Gateway).
+ *
+ *   The purpose of this file is to encapsulate all authentication-related logic
+ *   against the underlying System of Record, so that the rest of the Connector
+ *   can pass around a standardized, authenticated Client.
+ *
+ * @see https://bitbucket.org/pryoninc/schemas/src/main/schemas/pryon/api/ext/access/v1/org/service.proto#lines-95:166
+ */
+import { ServiceConnect } from "@pryon/api-schema-connect/ext/access/v1/org/service_pb.js";
+
+/**
+ * @constructor @method connect
+ * @description Parses the credentials out of an Access Service response
+ * to construct a client in the underlying client library dependency.
+ *
+ * @param {ServiceConnect} config, returned by the Access Service
+ * @returns {any}
+ */
+async function connect(credential: ServiceConnect): Promise<any> {
+  throw new Error("Not Implemented");
+}
+
+export default { connect };
