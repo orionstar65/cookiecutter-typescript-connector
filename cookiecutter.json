@@ -1,0 +1,10 @@
+{
+  "author": "Christian DiMare-Baits",
+  "username": "cdimarebaits",
+  "email": "{{ cookiecutter.username }}@pryoninc.com",
+  "name": "Hello Connector",
+  "slug": "{{ cookiecutter.name | slugify }}",
+  "package": "{{ cookiecutter.slug | replace('-', '_') }}",
+  "version": "0.0.0",
+  "description": "Example Connector."
+}
