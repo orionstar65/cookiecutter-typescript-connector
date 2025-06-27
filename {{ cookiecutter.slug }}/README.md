@@ -45,10 +45,10 @@ In the event the above command fails, you may need to delete and re-tag using
 the following commands:
 
 ```shell
-$ git tag --delete {{ tag }}
+$ git tag --delete {tag}
 ...
 
 $ # only if the tag pushed, but the build failed
-$ git push --delete origin {{ tag }}
+$ git push --delete origin {tag}
 ...
 ```
