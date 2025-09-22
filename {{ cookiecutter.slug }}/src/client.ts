@@ -22,7 +22,7 @@ import { ServiceConnect } from "@pryon/api-schema-connect/ext/access/v1/org/serv
  * @param {ServiceConnect} config, returned by the Access Service
  * @returns {any}
  */
-async function connect(credential: ServiceConnect): Promise<any> {
+async function connect<T>(credential: ServiceConnect): Promise<T> {
   throw new Error("Not Implemented");
 }
 

@@ -83,17 +83,10 @@ extraVolumes:
     configMap:
       name: "int-{{ cookiecutter.slug }}"
 
-  - name: "int-{{ cookiecutter.slug }}-secrets"
-    secret:
-      secretName: "int-{{ cookiecutter.slug }}"
-
 extraVolumeMounts:
   - name: "int-{{ cookiecutter.slug }}-configs"
     mountPath: "/pryon/conf"
 
-  - name: "int-{{ cookiecutter.slug }}-secrets"
-    mountPath: "/pryon/secrets"
-    readOnly: true
 
 # Healthchecks
 livenessProbe:

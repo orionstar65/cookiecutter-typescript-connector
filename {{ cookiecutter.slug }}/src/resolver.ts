@@ -16,7 +16,7 @@
  * @see https://bitbucket.org/pryoninc/sharepoint-file-system/src/main/src/filesystem.ts#lines-124:148
  */
 
-function resolve<T>(uri: string, client: any): Promise<T extends URL> {
+function resolve<C, U>(uri: string, client: C): Promise<U extends URL> {
   throw new Error("Not Implemented");
 }
 
