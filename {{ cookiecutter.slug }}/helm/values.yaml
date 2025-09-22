@@ -89,6 +89,14 @@ extraVolumeMounts:
 
 
 # Healthchecks
+startupProbe:
+  httpGet:
+    path: /alive
+    port: 8080
+  # Allow up to 3m
+  failureThreshold: 36
+  periodSeconds: 5
+
 livenessProbe:
   httpGet:
     path: "/alive"
