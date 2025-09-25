@@ -50,7 +50,7 @@ bitbucket_release() {
     elif [ "${BITBUCKET_TAG}" ]; then
         if [ "${BITBUCKET_TAG}" != "v${APP_VERSION}" ]; then
             echo
-            echo "TagMismatch"
+            echo "TagMismatchError"
             echo "  appVersion: ${APP_VERSION}"
             echo "  tag: ${BITBUCKET_TAG}"
             echo
