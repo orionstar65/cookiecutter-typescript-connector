@@ -96,7 +96,6 @@ async function readContent(
   }
 }
 
-
 router.get(
   "/content/read-permission",
   validate({ query: schemas.GetReadPermissionRequestSchema }),
@@ -114,7 +113,7 @@ async function getContentPermissions(
     );
 
     const filesystem = await client.connect(response.locals.credential);
-    const entry = resolver.resolve(query.seedSourceLocation, filesystem);
+    const entry = resolver.resolve(query.sourceLocation, filesystem);
 
     // Do something like...
     //
