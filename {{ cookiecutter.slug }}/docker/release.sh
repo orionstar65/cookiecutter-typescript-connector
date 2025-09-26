@@ -47,7 +47,16 @@ bitbucket_release() {
 
     # SOMETIMES "git tag" releases the version as a tag, (e.g. 1.0.1)
     # The direct result of a `git push --tags`
-    elif [ "${BITBUCKET_TAG}" == "v${APP_VERSION}" ]; then
+    elif [ "${BITBUCKET_TAG}" ]; then
+        if [ "${BITBUCKET_TAG}" != "v${APP_VERSION}" ]; then
+            echo
+            echo "TagMismatchError"
+            echo "  appVersion: ${APP_VERSION}"
+            echo "  tag: ${BITBUCKET_TAG}"
+            echo
+            exit 1;
+        fi
+
         tag="${DOCKER_REPOSITORY}:${APP_VERSION}"
         gcloud artifacts docker tags add "${DOCKER_IMAGE}" "${tag}"
         check_return
