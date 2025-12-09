@@ -23,41 +23,33 @@
  */
 import * as uuid from "uuid";
 
-import * as pb from "@bufbuild/protobuf";
-import {
-  ContentItem,
-  ContentItemSchema,
-} from "@pryon/api-schema-connect/ext/connector/v1alpha1/connector_pb.js";
-
-import {
-  ResourceMetadata,
-  ResourceMetadataSchema,
-} from "@pryon/api-schema-connect/ext/common/v1alpha1/resource_metadata_pb.js";
-
+import type { Locals } from "express";
 
 /**
- * @function TransformMetadata
- * @param props.item from the System of Record for a specific piece of Content
- * @param props.query params from the request
- * @param props.locals cached during middleware on response.
+ * @function ResponseMetadata
+ * @param locals cached during middleware on response.
  * @returns {ResourceMetadata}
  */
-function TransformMetadata(props: { item, query, locals }): ResourceMetadata {
-    return pb.fromJson(ResourceMetadataSchema, {
+interface RequestLocals extends Locals {
+  startTimeMs: number;
+}
+
+function ResponseMetadata(locals: RequestLocals) {
+    return {
       uuid: uuid.v4(),
-      responseTimeMillis: Date.now() - props.locals.startTimeMs,
-    })
+      responseTimeMillis: Date.now() - locals.startTimeMs,
+    }
 }
 
 /**
- * @function TransformContentItem
+ * @function ContentItem
  * @param props.item from the System of Record for a specific piece of Content
  * @param props.query params from the request
  * @param props.locals cached during middleware on response.
  * @returns {ContentItem} Universal Connector Protocol (UCP) content.
  */
-function TransformContentItem(props: { item, query, locals }): ContentItem {
-  return pb.fromJson(ContentItemSchema, {
+function ContentItem(props: { item, query, locals }) {
+  return {
     connectorId: props.locals.connectorId,
     seedSourceLocation: props.query.seedSourceLocation,
     parentId: undefined,
@@ -75,10 +67,10 @@ function TransformContentItem(props: { item, query, locals }): ContentItem {
     updatedAt: undefined,
     updatedBy: undefined,
     size: undefined,
-  })
+  }
 }
 
 export default {
-  TransformContentItem,
-  TransformMetadata,
+  ContentItem,
+  ResponseMetadata,
 }

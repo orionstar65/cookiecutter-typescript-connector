@@ -15,9 +15,15 @@
  * @see https://bitbucket.org/pryoninc/pryon-file-system/src/main/src/index.ts#lines-17:31
  * @see https://bitbucket.org/pryoninc/sharepoint-file-system/src/main/src/filesystem.ts#lines-124:148
  */
+import type { URL } from "url";
 
-function resolve<C, U>(uri: string, client: C): Promise<U extends URL> {
-  throw new Error("Not Implemented");
+import HttpError from "http-errors";
+import { StatusCodes } from "http-status-codes";
+
+type Resolver<U extends URL, C> = (uri: string, $: C) => Promise<U>;
+
+const resolve = async<C, U extends URL>(uri: string, $: C): Promise<U> => {
+  throw HttpError(StatusCodes.NOT_IMPLEMENTED, "Not implemented");
 }
 
 export default { resolve };

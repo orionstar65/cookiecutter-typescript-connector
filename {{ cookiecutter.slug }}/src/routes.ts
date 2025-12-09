@@ -1,5 +1,6 @@
+/* eslint-disable no-unnecessary-escape */
 import { NextFunction, Request, Response, Router } from "express";
-import createHttpError from "http-errors";
+import HttpError from "http-errors";
 import { StatusCodes } from "http-status-codes";
 
 import * as pb from "@bufbuild/protobuf";
@@ -13,7 +14,7 @@ import transforms from "@pryon/{{ cookiecutter.slug }}/transforms.js";
 const router: Router = Router();
 
 router.get(
-  "/contents[:]pull",
+  "/contents\:pull",
   validate({ query: schemas.PullContentsRequestSchema }),
   listContents,
 );
@@ -69,7 +70,7 @@ async function getMetadata(
 }
 
 router.get(
-  "/content-data[:]download",
+  "/content-data\:download",
   validate({ query: schemas.DownloadContentDataRequestSchema }),
   readContent,
 );
