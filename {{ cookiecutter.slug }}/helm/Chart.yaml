@@ -12,4 +12,4 @@ maintainers:
 dependencies:
   - name: "pryon-microservice"
     repository: "oci://us-docker.pkg.dev/operations-214718/pryon-helm-charts"
-    version: 0.0.20
+    version: 0.62.0-1470
