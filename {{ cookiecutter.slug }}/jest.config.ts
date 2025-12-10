@@ -1,5 +1,5 @@
-import { createJsWithTsEsmPreset, type JestConfigWithTsJest } from 'ts-jest'
 import "dotenv/config";
+import { createJsWithTsEsmPreset, type JestConfigWithTsJest } from 'ts-jest'
 
 const esmPreset = createJsWithTsEsmPreset({
   diagnostics: true
@@ -8,6 +8,7 @@ const esmPreset = createJsWithTsEsmPreset({
 const config: JestConfigWithTsJest = {
   ...esmPreset,
   verbose: true,
+  resetModules: true,
   moduleNameMapper: {
     '^@pryon/{{ cookiecutter.slug }}/(.*).js$': '<rootDir>/src/$1',
   },
