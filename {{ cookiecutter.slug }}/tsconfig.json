@@ -22,7 +22,7 @@
     // <!-- END   emitOptions -->
 
     "paths": {
-      "@pryon/hello-express/*": ["./*"]
+      "@pryon/{{ cookiecutter.slug }}/*": ["./*"]
     }
   },
   "include": ["./src/**/*"],
