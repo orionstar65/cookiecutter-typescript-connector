@@ -1,0 +1,3 @@
+[submodule "hello-connector"]
+	path = hello-connector
+	url = https://github.com/orionstar65/hello-connector.git
